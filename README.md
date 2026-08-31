@@ -8,7 +8,7 @@ framework.
 **Live site:** https://ashish11629.github.io/portfolio
 *(replace with your actual deployed URL once you set up GitHub Pages, Netlify, or Vercel)*
 
-## What's inside
+## What's inside.
 
 - `index.html` — the entire site: semantic markup, embedded CSS, and content.
 
