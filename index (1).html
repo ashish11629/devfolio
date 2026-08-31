@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashish Kumar Roy — CSE Student & Builder</title>
+  <meta name="description" content="Portfolio of Ashish Kumar Roy, a CSE (Product Engineering) student at Kalvium x LPU, exploring AI, software development, and product building.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------------------------------------------- */
+    /* Design tokens                                   */
+    /* ---------------------------------------------- */
+    :root {
+      --paper: #EAECE6;
+      --paper-raised: #F5F6F1;
+      --ink: #1B2420;
+      --ink-soft: #4A554E;
+      --moss: #4C6B58;
+      --ochre: #B9891F;
+      --line: #C9CDC2;
+
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --step-0: 1rem;
+      --step-1: 1.25rem;
+      --step-2: 1.75rem;
+      --step-3: 2.75rem;
+      --step-4: 4rem;
+
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.75rem;
+      --space-4: 3rem;
+      --space-5: 5rem;
+
+      --content-max: 68rem;
+      --measure: 62ch;
+      --radius: 3px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--step-0);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a {
+      color: var(--moss);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--ochre); }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ochre);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    p { margin: 0 0 var(--space-2); max-width: var(--measure); }
+
+    .wrap {
+      max-width: var(--content-max);
+      margin-inline: auto;
+      padding-inline: var(--space-3);
+    }
+
+    /* ---------------------------------------------- */
+    /* Header                                          */
+    /* ---------------------------------------------- */
+    header.site-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(234, 236, 230, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-head .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-block: var(--space-2);
+    }
+
+    .site-head .name {
+      font-family: var(--font-display);
+      font-size: var(--step-1);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .site-head .name a { color: var(--ink); text-decoration: none; }
+
+    nav.site-nav ul {
+      list-style: none;
+      display: flex;
+      gap: var(--space-3);
+      margin: 0;
+      padding: 0;
+    }
+
+    nav.site-nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav.site-nav a:hover { color: var(--moss); }
+
+    /* ---------------------------------------------- */
+    /* Hero / About                                    */
+    /* ---------------------------------------------- */
+    #about {
+      padding-block: var(--space-5) var(--space-4);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .about-grid h1 {
+      font-size: clamp(2.5rem, 5vw + 1rem, var(--step-4));
+      max-width: 14ch;
+      margin-bottom: var(--space-2);
+    }
+
+    .about-grid .tagline {
+      font-size: var(--step-1);
+      color: var(--moss);
+      font-family: var(--font-display);
+      font-style: italic;
+      max-width: 22ch;
+      margin-bottom: var(--space-3);
+    }
+
+    .facts {
+      border-top: 1px solid var(--line);
+      padding-top: var(--space-2);
+    }
+
+    .facts dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: var(--space-2);
+      row-gap: var(--space-1);
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .facts dt { color: var(--ink-soft); }
+    .facts dd { margin: 0; color: var(--ink); }
+
+    /* ---------------------------------------------- */
+    /* Projects                                        */
+    /* ---------------------------------------------- */
+    #projects {
+      padding-block: var(--space-4) var(--space-5);
+    }
+
+    #projects > .wrap > h2 {
+      font-size: var(--step-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .project-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .project-card .kicker {
+      font-size: 0.8rem;
+      color: var(--ochre);
+      font-weight: 600;
+    }
+
+    .project-card h3 {
+      font-size: var(--step-1);
+      margin-bottom: var(--space-1);
+    }
+
+    .project-card p { font-size: 0.95rem; color: var(--ink-soft); }
+
+    .project-card .stack {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      padding: 0;
+      margin: var(--space-1) 0;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .project-card .stack li::after { content: "·"; margin-left: var(--space-1); color: var(--line); }
+    .project-card .stack li:last-child::after { content: ""; }
+
+    .project-card .links {
+      margin-top: auto;
+      padding-top: var(--space-1);
+      display: flex;
+      gap: var(--space-2);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ---------------------------------------------- */
+    /* Footer                                          */
+    /* ---------------------------------------------- */
+    footer.site-foot {
+      border-top: 1px solid var(--line);
+      padding-block: var(--space-4);
+    }
+
+    footer.site-foot h2 {
+      font-size: var(--step-1);
+      margin-bottom: var(--space-2);
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      font-size: 0.95rem;
+    }
+
+    .contact-list a {
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+
+    .contact-list a:hover { border-color: var(--ochre); }
+
+    .colophon {
+      margin-top: var(--space-3);
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    /* ---------------------------------------------- */
+    /* Responsive breakpoints                          */
+    /* ---------------------------------------------- */
+    @media (min-width: 640px) {
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-head">
+    <div class="wrap">
+      <p class="name"><a href="#about">Ashish Kumar Roy</a></p>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap about-grid">
+        <div>
+          <h1>Ashish Kumar Roy</h1>
+          <p class="tagline">CSE student, builder, and hackathon regular.</p>
+          <p>
+            I'm a CSE (Product Engineering) student at Kalvium x LPU, learning by
+            building rather than just reading about it. Most of my time goes into
+            small, complete projects — the kind that force you to actually finish
+            something and ship it, not just start it.
+          </p>
+          <p>
+            Right now I'm exploring AI, software development, and product building,
+            and picking up a lot of it through hackathons — I like the pressure of
+            a tight deadline and a real problem to solve.
+          </p>
+        </div>
+        <div class="facts">
+          <dl>
+            <dt>Studying</dt>
+            <dd>CSE (Product Engineering), Kalvium x LPU</dd>
+            <dt>Exploring</dt>
+            <dd>AI, software development, product building</dd>
+            <dt>Enjoys</dt>
+            <dd>Hackathons</dd>
+            <dt>Status</dt>
+            <dd>Builder &amp; learner</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Selected projects</h2>
+        <div class="project-grid">
+
+          <article class="project-card">
+            <p class="kicker">Practice project</p>
+            <h3>Calculator</h3>
+            <p>
+              A clean, keyboard-friendly calculator built from scratch — no
+              libraries. Handles chained operations, decimals, and clears/edge
+              cases (like divide-by-zero) without breaking.
+            </p>
+            <ul class="stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/ashish11629/calculator">Code</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="kicker">Practice project</p>
+            <h3>To-Do List</h3>
+            <p>
+              A task manager with add, edit, complete, and delete — tasks persist
+              between visits using localStorage, so the list survives a page
+              refresh or closed tab.
+            </p>
+            <ul class="stack">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>localStorage</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/ashish11629/todo-list">Code</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <ul class="contact-list">
+        <li><a href="mailto:ashishkr.26300730@kalvium.com">ashishkr.26300730@kalvium.com</a></li>
+        <li><a href="https://github.com/ashish11629" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="colophon">Set in Fraunces and Space Grotesk. Built with plain HTML, CSS, and no framework.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
